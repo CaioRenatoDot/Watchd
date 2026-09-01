@@ -159,6 +159,11 @@ export default function App() {
   const [shouldScrollToResults, setShouldScrollToResults] = useState(false);
   const [popularSeriesLimit, setPopularSeriesLimit] = useState(popularSeriesStep);
 
+  // Muda a cada rota: remonta o conteúdo e dispara a animação de entrada.
+  const routeKey = isLoginVisible
+    ? "auth"
+    : `${activePage}:${selectedShowId || selectedListId || selectedUsername || ""}`;
+
   useEffect(() => {
     async function restoreSession() {
       const token = localStorage.getItem("watchd_token");
@@ -561,9 +566,10 @@ export default function App() {
       <div
         className={
           isLoginVisible
-            ? "w-full overflow-hidden"
-            : "mx-auto w-full max-w-1360px px-4 pb-10 sm:px-6 lg:px-8"
+            ? "animate-page-in w-full overflow-hidden"
+            : "animate-page-in mx-auto w-full max-w-1360px px-4 pb-10 sm:px-6 lg:px-8"
         }
+        key={routeKey}
       >
         {isLoginVisible ? (
           <LoginScreen

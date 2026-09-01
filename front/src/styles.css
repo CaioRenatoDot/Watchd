@@ -148,6 +148,23 @@
   animation: fade-in var(--duration-base) var(--ease-out-expo) both;
 }
 
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* backwards, e não both: assim nenhum transform sobra no wrapper depois da
+   animação, senão ele viraria containing block e quebraria os filhos fixed. */
+.animate-page-in {
+  animation: page-in 380ms var(--ease-out-expo) backwards;
+}
+
 @keyframes toast-in {
   from {
     opacity: 0;

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 import PosterImage from "./PosterImage";
 import { fallbackPoster } from "../data/constants";
 import { getMostPopularShows } from "../services/tvmaze";
@@ -77,6 +77,16 @@ export default function Hero({
             type="search"
             value={query}
           />
+          {query && (
+            <button
+              aria-label="Clear search"
+              className="grid h-8 w-8 flex-none place-items-center rounded-full text-slate-500 transition duration-200 ease-out-back hover:bg-slate-800 hover:text-white"
+              onClick={() => setQuery("")}
+              type="button"
+            >
+              <X aria-hidden="true" className="h-4 w-4" strokeWidth={2.6} />
+            </button>
+          )}
           <button className="group inline-flex min-h-11 flex-none items-center justify-center gap-2 rounded-md bg-[#00c030] px-4 text-sm font-black uppercase tracking-wide text-white/85 shadow-lg shadow-[#00c030]/25 transition duration-300 hover:bg-[#32d85a] hover:text-white hover:shadow-xl hover:shadow-[#00c030]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00c030]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 active:scale-95 sm:px-6">
             <Search
               aria-hidden="true"

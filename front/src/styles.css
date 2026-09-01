@@ -91,6 +91,13 @@
   img {
     -webkit-user-drag: none;
   }
+
+  /* O app desenha o próprio botão de limpar; some com o nativo do WebKit. */
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
 }
 
 /* ---------------------------------------------------------------------------

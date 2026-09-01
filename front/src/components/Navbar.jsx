@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, DoorOpen, LogIn, Search, Settings, User } from "lucide-react";
+import { ChevronDown, DoorOpen, LogIn, Search, Settings, User, X } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import UserAvatar from "./UserAvatar";
 
@@ -35,6 +35,29 @@ export default function Navbar({
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    function handleSearchShortcut(event) {
+      if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) {
+        return;
+      }
+
+      const activeElement = document.activeElement;
+      const isTyping =
+        activeElement instanceof HTMLElement &&
+        (activeElement.isContentEditable ||
+          ["INPUT", "TEXTAREA", "SELECT"].includes(activeElement.tagName));
+
+      if (isTyping) return;
+
+      event.preventDefault();
+      onSearchOpen();
+      searchInputRef.current?.focus();
+    }
+
+    document.addEventListener("keydown", handleSearchShortcut);
+    return () => document.removeEventListener("keydown", handleSearchShortcut);
+  }, [onSearchOpen]);
 
   useEffect(() => {
     if (!isNavSearchOpen) {
@@ -223,18 +246,19 @@ export default function Navbar({
               Search series
             </label>
             <button
-              className={`grid h-9 w-9 flex-none place-items-center rounded border transition ${
+              className={`group/search grid h-9 w-9 flex-none place-items-center rounded border transition ${
                 isNavSearchOpen
                   ? "border-zinc-700 bg-zinc-800 text-white"
                   : "border-transparent bg-transparent text-[#aaa] hover:border-zinc-700 hover:bg-zinc-800 hover:text-white"
               }`}
-              aria-label="Open search"
+              aria-keyshortcuts="/"
+              aria-label="Open search (shortcut: /)"
               onClick={onSearchOpen}
               type="button"
             >
               <Search
                 aria-hidden="true"
-                className="h-4 w-4"
+                className="h-4 w-4 transition-transform duration-300 ease-out-back group-hover/search:scale-110"
                 strokeWidth={2.4}
               />
             </button>
@@ -254,6 +278,29 @@ export default function Navbar({
               type="search"
               value={query}
             />
+
+            {isSearchFieldExpanded && (
+              <button
+                aria-label="Clear search"
+                className={`-ml-9 grid h-9 w-9 flex-none place-items-center rounded-full text-slate-500 transition-[opacity,transform,color] duration-200 ease-out-back hover:text-white ${
+                  query ? "scale-100 opacity-100" : "pointer-events-none scale-75 opacity-0"
+                }`}
+                onClick={() => {
+                  setQuery("");
+                  searchInputRef.current?.focus();
+                }}
+                onMouseDown={(event) => event.preventDefault()}
+                type="button"
+              >
+                <X aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2.6} />
+              </button>
+            )}
+
+            {!isSearchFieldExpanded && (
+              <kbd className="ml-2 hidden h-5 select-none items-center rounded border border-zinc-700 bg-zinc-900 px-1.5 font-sans text-[10px] font-black text-zinc-500 lg:inline-flex">
+                /
+              </kbd>
+            )}
           </form>
         </div>
       </div>

@@ -28,7 +28,7 @@ export default function ToastStack({ onDismiss, toasts }) {
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none fixed inset-x-4 bottom-4 z-[60] flex flex-col items-end gap-2 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-80"
+      className="pointer-events-none fixed inset-x-4 bottom-20 z-[60] flex flex-col items-end gap-2 sm:inset-x-auto sm:right-6 sm:w-80"
     >
       {toasts.map((toast) => {
         const tone = toneStyles[toast.tone] || toneStyles.info;

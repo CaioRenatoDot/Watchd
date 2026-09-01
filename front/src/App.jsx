@@ -13,6 +13,7 @@ import Navbar from "./components/Navbar";
 import ProfilePage from "./components/ProfilePage";
 import ResultsSection from "./components/ResultsSection";
 import Reveal from "./components/Reveal";
+import ScrollToTop from "./components/ScrollToTop";
 import SearchResultsPage from "./components/SearchResultsPage";
 import SeriesDetailPage from "./components/SeriesDetailPage";
 import { getMostPopularShows, searchShows } from "./services/tvmaze";
@@ -776,6 +777,8 @@ export default function App() {
       {!isLoginVisible && activePage === "home" && !selectedShowId && (
         <HomeFooter />
       )}
+
+      {!isLoginVisible && <ScrollToTop />}
     </main>
   );
 }

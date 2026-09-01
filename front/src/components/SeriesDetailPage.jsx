@@ -4,7 +4,9 @@ import BackButton from "./BackButton";
 import PosterImage from "./PosterImage";
 import RatingStars from "./RatingStars";
 import SeriesReviewForm from "./SeriesReviewForm";
+import ToastStack from "./ToastStack";
 import UserAvatar from "./UserAvatar";
+import useToasts from "../hooks/useToasts";
 import {
   addFavorite,
   addListItem,
@@ -32,20 +34,18 @@ export default function SeriesDetailPage({ onBack, showId }) {
   const [isReviewsLoading, setIsReviewsLoading] = useState(true);
   const [reviewsError, setReviewsError] = useState("");
   const [deletingReviewId, setDeletingReviewId] = useState(null);
-  const [watchlistStatus, setWatchlistStatus] = useState("");
   const [isAddingToWatchlist, setIsAddingToWatchlist] = useState(false);
   const [isFavorite, setIsFavorite] = useState(false);
   const [favoriteItemId, setFavoriteItemId] = useState(null);
-  const [favoriteStatus, setFavoriteStatus] = useState("");
   const [isFavoriteLoading, setIsFavoriteLoading] = useState(false);
   const [userLists, setUserLists] = useState([]);
   const [isListsMenuOpen, setIsListsMenuOpen] = useState(false);
   const [isListsLoading, setIsListsLoading] = useState(false);
   const [addingToListId, setAddingToListId] = useState(null);
-  const [listActionStatus, setListActionStatus] = useState("");
   const [newListTitle, setNewListTitle] = useState("");
   const [isCreatingList, setIsCreatingList] = useState(false);
   const listsMenuRef = useRef(null);
+  const { toasts, notify, dismiss } = useToasts();
 
   useEffect(() => {
     let isMounted = true;
@@ -104,8 +104,6 @@ export default function SeriesDetailPage({ onBack, showId }) {
     }
 
     setReviewStatus("");
-    setFavoriteStatus("");
-    setListActionStatus("");
     setIsListsMenuOpen(false);
     fetchReviews();
 
@@ -139,7 +137,7 @@ export default function SeriesDetailPage({ onBack, showId }) {
         }
       } catch (error) {
         if (isMounted) {
-          setFavoriteStatus(error.message);
+          notify(error.message, "error");
         }
       }
     }
@@ -247,18 +245,17 @@ export default function SeriesDetailPage({ onBack, showId }) {
     const token = localStorage.getItem("watchd_token");
 
     if (!token) {
-      setWatchlistStatus("You need to be signed in to add this series.");
+      notify("You need to be signed in to add this series.", "info");
       return;
     }
 
     setIsAddingToWatchlist(true);
-    setWatchlistStatus("");
 
     try {
       await addToWatchlist(token, buildSeriesPayload());
-      setWatchlistStatus("Series added to your watchlist.");
+      notify("Series added to your watchlist.", "success");
     } catch (error) {
-      setWatchlistStatus(error.message);
+      notify(error.message, "error");
     } finally {
       setIsAddingToWatchlist(false);
     }
@@ -268,28 +265,27 @@ export default function SeriesDetailPage({ onBack, showId }) {
     const token = localStorage.getItem("watchd_token");
 
     if (!token) {
-      setFavoriteStatus("You need to be signed in to favorite this series.");
+      notify("You need to be signed in to favorite this series.", "info");
       return;
     }
 
     setIsFavoriteLoading(true);
-    setFavoriteStatus("");
 
     try {
       if (isFavorite && favoriteItemId) {
         await removeFavorite(token, favoriteItemId);
         setIsFavorite(false);
         setFavoriteItemId(null);
-        setFavoriteStatus("Series removed from your favorites.");
+        notify("Series removed from your favorites.", "success");
         return;
       }
 
       const data = await addFavorite(token, buildSeriesPayload());
       setIsFavorite(true);
       setFavoriteItemId(data.item.id);
-      setFavoriteStatus("Series added to your favorites.");
+      notify("Series added to your favorites.", "success");
     } catch (error) {
-      setFavoriteStatus(error.message);
+      notify(error.message, "error");
     } finally {
       setIsFavoriteLoading(false);
     }
@@ -299,7 +295,7 @@ export default function SeriesDetailPage({ onBack, showId }) {
     const token = localStorage.getItem("watchd_token");
 
     if (!token) {
-      setListActionStatus("You need to be signed in to add this series to a list.");
+      notify("You need to be signed in to add this series to a list.", "info");
       return;
     }
 
@@ -308,14 +304,13 @@ export default function SeriesDetailPage({ onBack, showId }) {
 
     if (!willOpen) return;
 
-    setListActionStatus("");
     setIsListsLoading(true);
 
     try {
       const data = await getMyLists(token);
       setUserLists(data.items || []);
     } catch (error) {
-      setListActionStatus(error.message);
+      notify(error.message, "error");
     } finally {
       setIsListsLoading(false);
     }
@@ -326,14 +321,13 @@ export default function SeriesDetailPage({ onBack, showId }) {
     if (!token) return;
 
     setAddingToListId(listId);
-    setListActionStatus("");
 
     try {
       await addListItem(token, listId, buildSeriesPayload());
-      setListActionStatus(`Added to "${listTitle}".`);
+      notify(`Added to "${listTitle}".`, "success");
       setIsListsMenuOpen(false);
     } catch (error) {
-      setListActionStatus(error.message);
+      notify(error.message, "error");
     } finally {
       setAddingToListId(null);
     }
@@ -349,16 +343,15 @@ export default function SeriesDetailPage({ onBack, showId }) {
     if (!token) return;
 
     setIsCreatingList(true);
-    setListActionStatus("");
 
     try {
       const listData = await createList(token, { title: trimmedTitle, category: null });
       await addListItem(token, listData.item.id, buildSeriesPayload());
       setNewListTitle("");
-      setListActionStatus(`Added to "${trimmedTitle}".`);
+      notify(`Added to "${trimmedTitle}".`, "success");
       setIsListsMenuOpen(false);
     } catch (error) {
-      setListActionStatus(error.message);
+      notify(error.message, "error");
     } finally {
       setIsCreatingList(false);
     }
@@ -534,14 +527,6 @@ export default function SeriesDetailPage({ onBack, showId }) {
             </div>
           </div>
 
-          {(watchlistStatus || favoriteStatus || listActionStatus) && (
-            <div className="mt-3 space-y-1 text-sm font-bold text-slate-300">
-              {watchlistStatus && <p>{watchlistStatus}</p>}
-              {favoriteStatus && <p>{favoriteStatus}</p>}
-              {listActionStatus && <p>{listActionStatus}</p>}
-            </div>
-          )}
-
           <p className="mt-6 max-w-3xl text-base leading-8 text-slate-400">
             {cleanSummary(show.summary)}
           </p>
@@ -605,6 +590,8 @@ export default function SeriesDetailPage({ onBack, showId }) {
           </p>
         )}
       </section>
+
+      <ToastStack onDismiss={dismiss} toasts={toasts} />
     </section>
   );
 }

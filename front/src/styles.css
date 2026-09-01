@@ -36,6 +36,61 @@
   select {
     font-family: inherit;
   }
+
+  /* Scrollbar alinhada ao tema escuro, com destaque da marca no hover. */
+  * {
+    scrollbar-color: #333c46 transparent;
+    scrollbar-width: thin;
+  }
+
+  ::-webkit-scrollbar {
+    height: 10px;
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #333c46;
+    background-clip: content-box;
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    transition: background-color var(--duration-base) var(--ease-out-expo);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-brand);
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-brand) 35%, transparent);
+    color: #ffffff;
+  }
+
+  /* Um anel de foco único para todo o app, visível só na navegação por teclado. */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Sem flash cinza ao tocar em botões no mobile. */
+  button,
+  a,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Evita que a barra fixa cubra o alvo das âncoras. */
+  [id] {
+    scroll-margin-top: 96px;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
 }
 
 /* ---------------------------------------------------------------------------

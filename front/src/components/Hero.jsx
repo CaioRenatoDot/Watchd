@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import PosterImage from "./PosterImage";
 import { fallbackPoster } from "../data/constants";
@@ -14,6 +14,44 @@ export default function Hero({
 }) {
   const [popularSeries, setPopularSeries] = useState([]);
   const [isPopularLoading, setIsPopularLoading] = useState(true);
+  const headerRef = useRef(null);
+
+  // Um brilho suave da cor da marca acompanha o cursor sobre o hero.
+  useEffect(() => {
+    const header = headerRef.current;
+
+    if (!header || window.matchMedia("(pointer: coarse)").matches) {
+      return undefined;
+    }
+
+    let frame = null;
+
+    function handlePointerMove(event) {
+      if (frame) return;
+
+      frame = window.requestAnimationFrame(() => {
+        frame = null;
+
+        const bounds = header.getBoundingClientRect();
+        header.style.setProperty("--glow-x", `${event.clientX - bounds.left}px`);
+        header.style.setProperty("--glow-y", `${event.clientY - bounds.top}px`);
+        header.style.setProperty("--glow-opacity", "1");
+      });
+    }
+
+    function handlePointerLeave() {
+      header.style.setProperty("--glow-opacity", "0");
+    }
+
+    header.addEventListener("pointermove", handlePointerMove);
+    header.addEventListener("pointerleave", handlePointerLeave);
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      header.removeEventListener("pointermove", handlePointerMove);
+      header.removeEventListener("pointerleave", handlePointerLeave);
+    };
+  }, []);
 
   useEffect(() => {
     let isMounted = true;
@@ -48,20 +86,38 @@ export default function Hero({
   return (
     <header
       id="catalog"
-      className="relative left-1/2 mb-6 w-dvw -translate-x-1/2 overflow-hidden bg-[radial-gradient(circle_at_80%_15%,rgba(16,185,129,0.16),transparent_30%),linear-gradient(180deg,#10151a_0%,#14181c_85%)] py-14 sm:py-20"
+      className="group/hero relative left-1/2 mb-6 w-dvw -translate-x-1/2 overflow-hidden bg-[radial-gradient(circle_at_80%_15%,rgba(16,185,129,0.16),transparent_30%),linear-gradient(180deg,#10151a_0%,#14181c_85%)] py-14 sm:py-20"
+      ref={headerRef}
     >
-      <div className="mx-auto flex w-full max-w-3xl flex-col items-center px-4 text-center">
-        <h1 className="mt-3 max-w-2xl text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out"
+        style={{
+          background:
+            "radial-gradient(280px circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(0, 192, 48, 0.12), transparent 70%)",
+          opacity: "var(--glow-opacity, 0)",
+        }}
+      />
+
+      <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center px-4 text-center">
+        <h1
+          className="animate-slide-in-up mt-3 max-w-2xl text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl"
+          style={{ animationDelay: "60ms" }}
+        >
           Find something to watch
         </h1>
-        <p className="mt-4 max-w-xl text-base leading-7 text-slate-400 sm:text-lg">
+        <p
+          className="animate-slide-in-up mt-4 max-w-xl text-base leading-7 text-slate-400 sm:text-lg"
+          style={{ animationDelay: "160ms" }}
+        >
           Explore a random selection of titles or search by name to find a
           specific result.
         </p>
 
         <form
           id="search"
-          className="mt-7 flex w-full max-w-2xl items-center gap-2 rounded-lg border border-slate-700 bg-slate-950/85 p-2 shadow-2xl shadow-black/30 backdrop-blur transition focus-within:border-[#00c030] focus-within:ring-4 focus-within:ring-[#00c030]/15"
+          className="animate-slide-in-up mt-7 flex w-full max-w-2xl items-center gap-2 rounded-lg border border-slate-700 bg-slate-950/85 p-2 shadow-2xl shadow-black/30 backdrop-blur transition duration-300 focus-within:-translate-y-0.5 focus-within:border-[#00c030] focus-within:shadow-[#00c030]/10 focus-within:ring-4 focus-within:ring-[#00c030]/15"
+          style={{ animationDelay: "260ms" }}
           onSubmit={onSearchSubmit}
         >
           <label className="sr-only" htmlFor="series-search">
@@ -99,7 +155,10 @@ export default function Hero({
 
       </div>
 
-      <div className="relative mt-10 sm:mt-12">
+      <div
+        className="animate-slide-in-up relative mt-10 sm:mt-12"
+        style={{ animationDelay: "380ms" }}
+      >
         {isHeroLoading ? (
           <HeroMarqueeSkeleton />
         ) : (
@@ -107,7 +166,7 @@ export default function Hero({
         )}
       </div>
 
-      <div className="mx-auto mt-10 h-1.5 w-24 rounded-full bg-slate-700 sm:mt-12" />
+      <div className="mx-auto mt-10 h-1.5 w-24 rounded-full bg-linear-to-r from-slate-700 via-brand/60 to-slate-700 sm:mt-12" />
     </header>
   );
 }

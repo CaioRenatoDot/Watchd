@@ -22,12 +22,19 @@ export default function Navbar({
 }) {
   const [isSearchFieldExpanded, setIsSearchFieldExpanded] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const searchInputRef = useRef(null);
   const userMenuRef = useRef(null);
-  const linkClassName =
-    "flex h-full flex-none items-center border-b-2 border-transparent px-2 transition hover:border-[#00c030] hover:text-white md:px-0";
-  const activeLinkClassName =
-    "flex h-full flex-none items-center border-b-2 border-[#00c030] px-2 text-white transition hover:border-[#00c030] hover:text-white md:px-0";
+
+  useEffect(() => {
+    function handleScroll() {
+      setIsScrolled(window.scrollY > 12);
+    }
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     if (!isNavSearchOpen) {
@@ -70,7 +77,13 @@ export default function Navbar({
   }
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-[#2e2e2e] bg-[#1a1a1a]">
+    <nav
+      className={`sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ease-out ${
+        isScrolled
+          ? "border-hairline bg-shell/80 shadow-lg shadow-black/40 backdrop-blur-xl supports-[backdrop-filter]:bg-shell/70"
+          : "border-transparent bg-shell"
+      }`}
+    >
       <div className="mx-auto flex max-w-6xl flex-col px-4 sm:px-5 md:min-h-16 md:flex-row md:items-center md:gap-x-6 md:px-4 md:py-0">
         <div className="flex min-h-16 w-full items-center justify-between gap-3 md:min-h-14 md:contents">
           <BrandLogo className="order-1 min-w-0 md:mr-6" />
@@ -165,56 +178,36 @@ export default function Navbar({
 
         <div className="flex w-full flex-wrap items-center gap-x-2 border-t border-[#2e2e2e] py-1.5 md:contents md:py-0">
           <div className="order-1 flex h-11 min-w-0 flex-1 items-center justify-start gap-3 overflow-x-auto text-[12px] font-semibold uppercase tracking-[0.13em] text-[#aaa] sm:gap-4 sm:text-[13px] md:order-2 md:h-16 md:w-auto md:flex-none md:justify-start md:overflow-visible">
-            <a
-              className={
-                activePage === "home" ? activeLinkClassName : linkClassName
-              }
+            <NavLink
               href="#catalog"
-              onClick={(event) => {
-                event.preventDefault();
-                onNavigate("home");
-              }}
+              isActive={activePage === "home"}
+              onSelect={() => onNavigate("home")}
             >
               Series
-            </a>
-            <a
-              className={
-                activePage === "diary" ? activeLinkClassName : linkClassName
-              }
+            </NavLink>
+            <NavLink
               href="#diary"
-              onClick={(event) => {
-                event.preventDefault();
-                onNavigate("diary");
-              }}
+              isActive={activePage === "diary"}
+              onSelect={() => onNavigate("diary")}
             >
               Diary
-            </a>
-            <a
-              className={
-                activePage === "lists" ? activeLinkClassName : linkClassName
-              }
+            </NavLink>
+            <NavLink
               href="#lists"
-              onClick={(event) => {
-                event.preventDefault();
-                onNavigate("lists");
-              }}
+              isActive={activePage === "lists"}
+              onSelect={() => onNavigate("lists")}
             >
               Lists
-            </a>
+            </NavLink>
 
             {isLoggedIn && (
-              <a
-                className={
-                  activePage === "myLists" ? activeLinkClassName : linkClassName
-                }
+              <NavLink
                 href="#my-lists"
-                onClick={(event) => {
-                  event.preventDefault();
-                  onNavigate("myLists");
-                }}
+                isActive={activePage === "myLists"}
+                onSelect={() => onNavigate("myLists")}
               >
                 My Lists
-              </a>
+              </NavLink>
             )}
           </div>
 
@@ -268,9 +261,30 @@ export default function Navbar({
   );
 }
 
-
-
-
-
-
-
+/**
+ * Item de navegação com sublinhado que cresce da esquerda para a direita,
+ * tanto no hover quanto quando a página fica ativa.
+ */
+function NavLink({ children, href, isActive, onSelect }) {
+  return (
+    <a
+      aria-current={isActive ? "page" : undefined}
+      className={`group relative flex h-full flex-none items-center px-2 transition-colors duration-200 hover:text-white md:px-0 ${
+        isActive ? "text-white" : ""
+      }`}
+      href={href}
+      onClick={(event) => {
+        event.preventDefault();
+        onSelect();
+      }}
+    >
+      {children}
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left rounded-full bg-brand transition-transform duration-300 ease-out-expo ${
+          isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+        }`}
+      />
+    </a>
+  );
+}

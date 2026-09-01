@@ -448,10 +448,10 @@ export default function SeriesDetailPage({ onBack, showId }) {
               {isAddingToWatchlist ? "Adding..." : "Add to Watchlist"}
             </button>
             <button
-              className={`inline-flex min-h-11 items-center gap-2 rounded border px-5 font-black transition disabled:cursor-not-allowed disabled:opacity-60 ${
+              className={`group/fav inline-flex min-h-11 items-center gap-2 rounded border px-5 font-black transition duration-200 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 ${
                 isFavorite
-                  ? "border-[#00c030] bg-[#00c030]/10 text-[#00c030] hover:bg-[#00c030]/20"
-                  : "border-slate-700 text-slate-200 hover:border-[#00c030] hover:text-white"
+                  ? "border-brand bg-brand/10 text-brand hover:bg-brand/20"
+                  : "border-slate-700 text-slate-200 hover:border-brand hover:text-white"
               }`}
               disabled={isFavoriteLoading}
               onClick={handleToggleFavorite}
@@ -459,8 +459,11 @@ export default function SeriesDetailPage({ onBack, showId }) {
             >
               <Heart
                 aria-hidden="true"
-                className="h-4 w-4"
+                className={`h-4 w-4 transition-transform duration-200 ease-out-back ${
+                  isFavorite ? "animate-heart-pop" : "group-hover/fav:scale-110"
+                }`}
                 fill={isFavorite ? "currentColor" : "none"}
+                key={isFavorite ? "favorited" : "not-favorited"}
               />
               {isFavoriteLoading ? "Saving..." : isFavorite ? "Favorited" : "Favorite"}
             </button>

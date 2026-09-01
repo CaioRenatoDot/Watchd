@@ -148,6 +148,25 @@
   animation: fade-in var(--duration-base) var(--ease-out-expo) both;
 }
 
+@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.45) rotate(-8deg);
+  }
+  70% {
+    transform: scale(0.92) rotate(4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-heart-pop {
+  animation: heart-pop 460ms var(--ease-out-back);
+}
+
 @keyframes page-in {
   from {
     opacity: 0;

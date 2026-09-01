@@ -5,7 +5,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" });
 
 export default function ListCard({ list, onSelect, onCreatorSelect, onDelete }) {
   return (
-    <article className="flex w-full flex-col overflow-hidden rounded border border-slate-800 bg-slate-950 text-left shadow-xl shadow-black/20 transition hover:-translate-y-1 hover:border-[#00c030]/70 hover:shadow-[#00c030]/10 focus-within:ring-4 focus-within:ring-[#00c030]/20">
+    <article className="group/list flex w-full flex-col overflow-hidden rounded border border-slate-800 bg-slate-950 text-left shadow-xl shadow-black/20 transition-[transform,border-color,box-shadow] duration-300 ease-out-expo hover:-translate-y-1.5 hover:border-brand/70 hover:shadow-2xl hover:shadow-brand/10 focus-within:ring-4 focus-within:ring-brand/20">
       <div
         aria-label={`View full list: ${list.title}`}
         className="flex cursor-pointer flex-col text-left focus:outline-none"
@@ -35,7 +35,7 @@ export default function ListCard({ list, onSelect, onCreatorSelect, onDelete }) 
               {onDelete && (
                 <button
                   aria-label={`Delete ${list.title}`}
-                  className="text-slate-500 transition hover:text-red-400"
+                  className="text-slate-500 opacity-60 transition duration-200 ease-out hover:scale-110 hover:text-red-400 group-hover/list:opacity-100"
                   onClick={(event) => {
                     event.stopPropagation();
                     onDelete(list.id);
@@ -48,7 +48,7 @@ export default function ListCard({ list, onSelect, onCreatorSelect, onDelete }) 
             </div>
           </div>
 
-          <h2 className="mt-4 text-xl font-black leading-tight text-white">
+          <h2 className="mt-4 text-xl font-black leading-tight text-white transition-colors duration-200 group-hover/list:text-brand-bright">
             {list.title}
           </h2>
         </div>

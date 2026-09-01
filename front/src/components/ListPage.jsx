@@ -2,6 +2,7 @@ import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getAllLists } from "../services/api";
 import ListCard from "./ListCard";
+import Reveal from "./Reveal";
 
 const PAGE_SIZE = 6;
 
@@ -40,7 +41,7 @@ export default function ListPage({ onListSelect, onCreatorSelect }) {
 
   return (
     <section id="lists" className="py-8 sm:py-12">
-      <header className="mb-8 border-b border-slate-800 pb-8">
+      <Reveal as="header" className="mb-8 border-b border-slate-800 pb-8">
         <p className="text-sm font-black uppercase tracking-[0.18em] text-[#00c030]">
           Lists
         </p>
@@ -51,7 +52,7 @@ export default function ListPage({ onListSelect, onCreatorSelect }) {
           Discover collections created by users and find new series to watch or
           save for later.
         </p>
-      </header>
+      </Reveal>
 
       {error ? (
         <p className="rounded border border-red-900 bg-red-950/50 px-4 py-3 text-sm font-bold text-red-200">

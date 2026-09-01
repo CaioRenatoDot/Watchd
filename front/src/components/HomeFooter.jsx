@@ -1,11 +1,12 @@
 import BrandLogo from "./BrandLogo";
+import Reveal from "./Reveal";
 
 export default function HomeFooter() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="mt-14 w-full border-t border-slate-800 bg-[#101318] px-5 py-8 text-slate-100 sm:px-8">
-      <div className="mx-auto flex max-w-[1360px] flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <Reveal className="mx-auto flex max-w-[1360px] flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-xl">
           <BrandLogo className="w-fit" />
           <p className="mt-3 text-sm font-semibold leading-6 text-slate-400">
@@ -22,7 +23,7 @@ export default function HomeFooter() {
             Esse projeto é apenas algo com fins de estudo!
           </p>
         </div>
-      </div>
+      </Reveal>
     </footer>
   );
 }

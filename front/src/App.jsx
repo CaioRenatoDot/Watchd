@@ -12,6 +12,7 @@ import MyWatchlistPage from "./components/MyWatchlistPage";
 import Navbar from "./components/Navbar";
 import ProfilePage from "./components/ProfilePage";
 import ResultsSection from "./components/ResultsSection";
+import Reveal from "./components/Reveal";
 import SearchResultsPage from "./components/SearchResultsPage";
 import SeriesDetailPage from "./components/SeriesDetailPage";
 import { getMostPopularShows, searchShows } from "./services/tvmaze";
@@ -740,7 +741,7 @@ export default function App() {
               setQuery={setQuery}
             />
 
-            <div className="mx-auto mb-10 hidden w-full max-w-3xl sm:block">
+            <Reveal className="mx-auto mb-10 hidden w-full max-w-3xl sm:block">
               <p className="mb-1.5 text-right text-[10px] font-bold uppercase tracking-[0.18em] text-slate-600">
                 Watchd · Ad
               </p>
@@ -751,7 +752,7 @@ export default function App() {
                   alt="Watchd banner"
                 />
               </div>
-            </div>
+            </Reveal>
 
             {error && (
               <p className="mb-6 rounded border border-red-900 bg-red-950/50 px-4 py-3 text-sm font-bold text-red-200">

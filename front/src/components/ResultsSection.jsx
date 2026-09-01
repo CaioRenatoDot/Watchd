@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import Reveal from "./Reveal";
 import SeriesCard from "./SeriesCard";
 import SkeletonCard from "./SkeletonCard";
 
@@ -13,7 +14,8 @@ export default function ResultsSection({
 }) {
   return (
     <>
-      <header
+      <Reveal
+        as="header"
         id="results"
         className="mb-6 flex items-end justify-between gap-4 border-b border-slate-800 pb-5"
       >
@@ -30,7 +32,7 @@ export default function ResultsSection({
             ? "Searching..."
             : `${series.length} result${series.length === 1 ? "" : "s"}`}
         </p>
-      </header>
+      </Reveal>
 
       {isLoading ? (
         <section className="grid grid-cols-4 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(170px,1fr))] sm:gap-4">

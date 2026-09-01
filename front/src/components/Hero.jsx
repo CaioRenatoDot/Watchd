@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
+import PosterImage from "./PosterImage";
 import { fallbackPoster } from "../data/constants";
 import { getMostPopularShows } from "../services/tvmaze";
 
@@ -137,10 +138,11 @@ function HeroPosterMarquee({ onSeriesSelect, series }) {
               onClick={() => isClickable && onSeriesSelect(poster.id)}
               type="button"
             >
-              <img
+              <PosterImage
                 alt={`Poster for ${poster.name}`}
                 className="aspect-2/3 w-full object-cover"
-                src={poster.image?.medium || fallbackPoster}
+                eager={index < 6}
+                src={poster.image?.medium}
               />
             </button>
           );

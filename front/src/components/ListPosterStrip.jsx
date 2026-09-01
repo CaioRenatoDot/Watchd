@@ -1,3 +1,4 @@
+import PosterImage from "./PosterImage";
 import { fallbackPoster } from "../data/constants";
 
 export default function ListPosterStrip({ posters, slotCount = 4 }) {
@@ -16,7 +17,13 @@ export default function ListPosterStrip({ posters, slotCount = 4 }) {
           {isLoading || !src ? (
             <div className="h-full w-full animate-pulse bg-slate-800" />
           ) : (
-            <img alt="" aria-hidden="true" className="h-full w-full object-cover" src={src} />
+            <PosterImage
+              alt=""
+              aria-hidden="true"
+              className="h-full w-full object-cover"
+              src={src}
+              wrapperClassName="h-full w-full"
+            />
           )}
         </div>
       ))}

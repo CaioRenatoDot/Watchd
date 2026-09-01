@@ -1,5 +1,5 @@
 import { Star } from "lucide-react";
-import { fallbackPoster } from "../data/constants";
+import PosterImage from "./PosterImage";
 
 export default function SeriesCard({ onSelect, show }) {
   const rating = show.rating?.average;
@@ -12,10 +12,11 @@ export default function SeriesCard({ onSelect, show }) {
         type="button"
       >
         <div className="relative overflow-hidden rounded border border-slate-700 bg-slate-900 shadow-lg shadow-black/30 transition group-hover:-translate-y-1 group-hover:border-emerald-500 group-hover:shadow-emerald-950/20">
-          <img
+          <PosterImage
             alt={`Poster for ${show.name}`}
-            className="aspect-2/3 w-full object-cover transition duration-300 group-hover:scale-105"
-            src={show.image?.medium || fallbackPoster}
+            className="aspect-2/3 w-full object-cover group-hover:scale-105"
+            src={show.image?.medium}
+            wrapperClassName="aspect-2/3 w-full"
           />
 
           {rating != null && (

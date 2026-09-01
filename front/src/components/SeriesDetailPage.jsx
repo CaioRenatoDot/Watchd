@@ -1,10 +1,10 @@
 import { Calendar, Heart, ListPlus, Star, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import BackButton from "./BackButton";
+import PosterImage from "./PosterImage";
 import RatingStars from "./RatingStars";
 import SeriesReviewForm from "./SeriesReviewForm";
 import UserAvatar from "./UserAvatar";
-import { fallbackPoster } from "../data/constants";
 import {
   addFavorite,
   addListItem,
@@ -405,10 +405,11 @@ export default function SeriesDetailPage({ onBack, showId }) {
 
       <div className="grid items-start gap-8 md:grid-cols-[280px_1fr] lg:grid-cols-[340px_1fr]">
         <div className="relative mx-auto w-full max-w-56 self-start overflow-hidden rounded border border-slate-700 bg-slate-900 shadow-2xl shadow-black/30 sm:max-w-72 md:mx-0 md:max-w-[340px]">
-          <img
-            className="aspect-[2/3] w-full object-cover"
-            src={show.image?.original || show.image?.medium || fallbackPoster}
+          <PosterImage
             alt={`Poster for ${show.name}`}
+            className="aspect-[2/3] w-full object-cover"
+            eager
+            src={show.image?.original || show.image?.medium}
           />
           <div className="absolute left-3 top-3 inline-flex items-center gap-1 rounded bg-slate-950/90 px-3 py-2 text-sm font-black text-emerald-400">
             <Star size={16} fill="currentColor" />

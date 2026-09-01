@@ -1,5 +1,5 @@
 import { Star } from "lucide-react";
-import { fallbackPoster } from "../data/constants";
+import PosterImage from "./PosterImage";
 import { cleanSummary, getGenres } from "../utils/format";
 
 export default function SearchResultsPage({
@@ -63,10 +63,10 @@ function SearchResultRow({ onSelect, show }) {
         type="button"
       >
         <div className="overflow-hidden rounded border border-slate-700 bg-slate-950 shadow-lg shadow-black/30 transition group-hover:border-[#00c030]">
-          <img
+          <PosterImage
             alt={`Poster for ${show.name}`}
-            className="aspect-[2/3] w-full object-cover"
-            src={show.image?.medium || show.image?.original || fallbackPoster}
+            className="aspect-[2/3] w-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-105"
+            src={show.image?.medium || show.image?.original}
           />
         </div>
 

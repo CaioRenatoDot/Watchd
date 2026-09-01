@@ -142,9 +142,47 @@
 }
 
 /* ---------------------------------------------------------------------------
+   Skeletons
+   Um brilho que atravessa o bloco, mais vivo que o pulse padrão e sem
+   piscar a tela inteira em uníssono.
+--------------------------------------------------------------------------- */
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: #1b222a;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.07) 45%,
+    rgba(0, 192, 48, 0.06) 55%,
+    transparent 100%
+  );
+  animation: shimmer 1.6s var(--ease-in-out-smooth) infinite;
+}
+
+/* ---------------------------------------------------------------------------
    Acessibilidade: respeita quem pediu menos movimento no sistema
 --------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {

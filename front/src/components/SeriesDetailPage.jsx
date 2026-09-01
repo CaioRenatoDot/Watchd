@@ -369,11 +369,11 @@ export default function SeriesDetailPage({ onBack, showId }) {
       <section className="py-10">
         <BackButton onBack={onBack} />
         <div className="grid gap-8 md:grid-cols-[280px_1fr]">
-          <div className="aspect-[2/3] animate-pulse rounded border border-slate-700 bg-slate-800" />
+          <div className="skeleton aspect-[2/3] rounded border border-slate-700" />
           <div className="space-y-4">
-            <div className="h-10 w-2/3 animate-pulse rounded bg-slate-800" />
-            <div className="h-5 w-1/3 animate-pulse rounded bg-slate-800" />
-            <div className="h-32 animate-pulse rounded bg-slate-800" />
+            <div className="skeleton h-10 w-2/3 rounded" />
+            <div className="skeleton h-5 w-1/3 rounded" />
+            <div className="skeleton h-32 rounded" />
           </div>
         </div>
       </section>
@@ -583,7 +583,7 @@ export default function SeriesDetailPage({ onBack, showId }) {
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {Array.from({ length: 3 }, (_, index) => (
               <div
-                className="h-36 animate-pulse rounded border border-slate-800 bg-slate-900"
+                className="skeleton h-36 rounded border border-slate-800"
                 key={index}
               />
             ))}

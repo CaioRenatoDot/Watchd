@@ -10,7 +10,7 @@ export default function SkeletonPosterRow({ reverse = false }) {
       >
         {placeholders.map((item) => (
           <div
-            className="aspect-[2/3] w-20 flex-none animate-pulse rounded border border-slate-700/60 bg-slate-900/80 shadow-2xl shadow-black/40 sm:w-28 sm:rounded-lg md:w-32 lg:w-36"
+            className="skeleton aspect-[2/3] w-20 flex-none rounded border border-slate-700/60 shadow-2xl shadow-black/40 sm:w-28 sm:rounded-lg md:w-32 lg:w-36"
             key={item}
           />
         ))}

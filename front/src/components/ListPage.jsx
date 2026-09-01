@@ -63,7 +63,7 @@ export default function ListPage({ onListSelect, onCreatorSelect }) {
           {Array.from({ length: PAGE_SIZE }, (_, index) => (
             <div
               key={index}
-              className="h-60 animate-pulse rounded border border-slate-800 bg-slate-900"
+              className="skeleton h-60 rounded border border-slate-800"
             />
           ))}
         </div>

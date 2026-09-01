@@ -104,13 +104,13 @@ function SearchSkeletonList() {
     <div className="divide-y divide-slate-800 border-y border-slate-800">
       {Array.from({ length: 8 }, (_, index) => (
         <div className="grid grid-cols-[64px_1fr] gap-4 py-4 sm:grid-cols-[74px_1fr_auto] sm:items-center" key={index}>
-          <div className="aspect-[2/3] animate-pulse rounded border border-slate-800 bg-slate-900" />
+          <div className="skeleton aspect-[2/3] rounded border border-slate-800" />
           <div className="min-w-0 space-y-3">
-            <div className="h-4 w-2/5 animate-pulse rounded bg-slate-800" />
-            <div className="h-3 w-1/4 animate-pulse rounded bg-slate-900" />
-            <div className="h-3 w-4/5 animate-pulse rounded bg-slate-900" />
+            <div className="skeleton h-4 w-2/5 rounded" />
+            <div className="skeleton h-3 w-1/4 rounded" />
+            <div className="skeleton h-3 w-4/5 rounded" />
           </div>
-          <div className="hidden h-8 w-24 animate-pulse rounded border border-slate-800 bg-slate-900 sm:block" />
+          <div className="skeleton hidden h-8 w-24 rounded border border-slate-800 sm:block" />
         </div>
       ))}
     </div>

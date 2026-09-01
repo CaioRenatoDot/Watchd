@@ -15,7 +15,7 @@ export default function ListPosterStrip({ posters, slotCount = 4 }) {
           key={index}
         >
           {isLoading || !src ? (
-            <div className="h-full w-full animate-pulse bg-slate-800" />
+            <div className="skeleton h-full w-full" />
           ) : (
             <PosterImage
               alt=""

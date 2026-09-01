@@ -42,8 +42,8 @@ export default function PosterImage({
     <span className={`relative block overflow-hidden bg-slate-900 ${wrapperClassName}`}>
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 bg-slate-800/70 transition-opacity duration-500 ease-out ${
-          isLoaded ? "opacity-0" : "animate-pulse opacity-100"
+        className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out ${
+          isLoaded ? "opacity-0" : "skeleton opacity-100"
         }`}
       />
       <img

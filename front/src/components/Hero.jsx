@@ -157,7 +157,7 @@ function HeroMarqueeSkeleton() {
     <div className="flex gap-4 overflow-hidden px-4">
       {Array.from({ length: 8 }, (_, index) => (
         <div
-          className="aspect-2/3 w-28 flex-none animate-pulse rounded border border-slate-800 bg-slate-800/80 sm:w-36 lg:w-40"
+          className="skeleton aspect-2/3 w-28 flex-none rounded border border-slate-800 sm:w-36 lg:w-40"
           key={index}
         />
       ))}
